@@ -97,7 +97,7 @@ Using this positional data together with the PI code and PS information, the app
 | **TEF Source** | Selects the TEF receiver |
 | **TEF Rename** | Assigns a custom name to the current TEF receiver |
 | **URDS Options** | Accesses upload and file management functions |
-| **Recreate Cache** | Downloads station database for offline use |
+| **Recreate Cache** | Downloads the complete station database for offline use |
 | **About** | Displays app information and version details |
 | **Exit** | Closes the application |
 
