@@ -36,7 +36,7 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 ---
 
 ## 3. Installation
-1. Install the firmware → [PE5PVB GitHub](https://github.com/PE5PVB/TEF6686_ESP32/releases)  
+1. Install the firmware (from 2.20) on your TEF Receiver → [PE5PVB GitHub](https://github.com/PE5PVB/TEF6686_ESP32/releases)  
 2. Download the TEF Logger App (.apk) → [TEFLoggerApp GitHub](https://github.com/Highpoint2000/TEFLoggerApp)  
 3. Open the APK and install with paket manager 
 4. Allow installation from unknown sources  
