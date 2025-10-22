@@ -19,15 +19,19 @@
 ---
 
 ## 1. Introduction
-The **TEF Logger App** visualizes, records, and manages FM reception data from TEF6686-based receivers with ESP32 based Firmware from PE5PVB. It connects wirelessly to the receiver, displays live information (frequency, PI, RDS, GPS and more), and stores data in URDS-compatible CSV logs. The app also includes a map viewer with transmitter locations and FMLIST live stream links.
+The **TEF Logger App** visualizes, records, and manages FM reception data from TEF668x-based receivers with ESP32 based Firmware from PE5PVB. It connects wirelessly to the receiver, displays live information (frequency, PI, RDS, GPS and more), and stores data in URDS-compatible CSV logs. The app also includes a map viewer with transmitter locations and FMLIST live stream links.
+
+
 
 ---
 
 ## 2. Requirements
-- A TEF receiver with recent PE5PVB ESP32 firmware → [GitHub Releases](https://github.com/PE5PVB/TEF6686_ESP32/releases)
-- A Wi‑Fi network or hotspot for phone–receiver connection  
-- Android 8.0 or higher  
+- TEF 668x receiver with recent PE5PVB ESP32 firmware → [GitHub Releases](https://github.com/PE5PVB/TEF6686_ESP32/releases)  
+- Wi-Fi network or hotspot for phone–receiver connection  
+- Smartphone with **Android 8.0 or higher***  
 - *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
+
+\* The TEF Logger App is currently available **only for the Android operating system**. A port to iOS is not feasible at this time, as both platforms use fundamentally different runtime environments and UI frameworks.
 
 ---
 
