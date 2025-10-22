@@ -41,10 +41,10 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 ---
 
 ## 4. Connecting to the TEF Receiver
-Ensure the receiver and smartphone are on the same Wi‑Fi network.  
-Launch the app — it will automatically detect available TEF devices.  
-If multiple receivers are found, select via **Menu → TEF Source**.  
-Live frequency, PI, and RDS data will appear immediately.
+- Ensure the receiver and smartphone are on the same Wi‑Fi network 
+- Launch the app — it will automatically detect available TEF devices  
+- If multiple receivers are found, select via **Menu → TEF Source**  
+- Live frequency, PI, and RDS data will appear immediately
 
 <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
 
