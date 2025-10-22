@@ -4,16 +4,17 @@
 3. [Installation](#3-installation)
 4. [Connecting to the TEF Receiver](#4-connecting-to-the-tef-receiver)
 5. [Menu Options](#5-menu-options)
-6. [Map and GPS Features](#6-map-and-gps-features)
+6. [Live Map (TX MAP)](#6-live-map-TX-MAP)
 7. [Logging Functions](#7-logging-functions)
 8. [Remote Control](#8-remote-control)
 9. [Upload and Data Management](#9-upload-and-data-management)
 10. [Station Logo Control](#10-station-logo-control)
 11. [Station Identification](#11-station-identification)
 12. [URDS Mapviewer](#12-urds-mapviewer)
-13. [Performance Tips](#13-performance-tips)
-14. [Troubleshooting](#14-troubleshooting)
-15. [Credits](#15-credits)
+13. [Log File Analysis](#13-log-file-Analysis)
+14. [Performance Tips](#14-performance-tips)
+15. [Troubleshooting](#15-troubleshooting)
+16. [Credits](#16-credits)
 
 ---
 
@@ -41,14 +42,36 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 ---
 
 ## 4. Connecting to the TEF Receiver
+
 - Ensure the receiver and smartphone are on the same Wi‑Fi network 
 - Launch the app — it will automatically detect available TEF devices  
 - If multiple receivers are found, select via **Menu → TEF Source**  
-- Live frequency, PI, and RDS data will appear immediately
+
+After startup and a successful connection with the receiver, the app displays the following information on its interface:
+
+- Frequency  
+- PI code  
+- Signal strength  
+- PS (Program Service) information  
+- Radio Text (optional)  
+- Alternative Frequencies (optional)  
+- PTY (optional)
+- Station ID (optional)
+
+All displayed values are transmitted in real time from the TEF receiver to the app using the **UDP protocol**.  
+In addition, the following **position data** are shown when GPS reception is available:
+
+- Longitude  
+- Latitude  
+- Altitude  
+- Date and UTC time  
+- Accuracy (ACC)  
+
+Using this positional data together with the PI code and PS information, the app determines the transmitter site, displays polarization and transmission power data, and calculates both **distance and azimuth**. 
+
+> The required **TX data** are retrieved via the API from [maps.fmdx.org](https://maps.fmdx.org), which is synchronized weekly with the **FMLIST** database.
 
 <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
-
-
 ---
 
 ## 5. Menu Options
@@ -76,57 +99,95 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 
 ---
 
-## 6. Map and GPS Features
+## 6. Live Map (TX MAP)
 
-### 6.1 Map View
-- **TX MAP:** Opens transmitter map  
-- **GPS DATA:** Returns to main display  
-- The map shows your current position, logged coordinates, and identified stations
-- Solid lines → Fully identified stations (with Station ID)  
-- Dashed lines → PI-identified stations  
-- Tap any marker to list all stations at that location.  
-- Selecting a program opens its detailed data and, if available, the live stream
+- **TX MAP:** Opens the transmitter map  
+- **GPS DATA:** Returns to the main display  
+
+The map provides the following functions and visual features:
+
+- Displays **all programs on the current frequency**, sorted by distance  
+- Shows your **current position as a red dot**, and, if available, **movement paths as blue dots**  
+- Marks **PI code–identified stations with dashed lines** and **fully identified stations with solid lines**, including additional transmitter data  
+- Allows you to **tap any map marker** to open a list of all programs at that location with **direct frequency lookup**  
+- Provides **live streaming functionality** for manual audio synchronization (A/B comparison)  
+- Supports **editing of already identified transmitter locations** and **linking of unidentified stations** using the **Log Ident** function  
 
 <img width="494" height="232" alt="image" src="https://github.com/user-attachments/assets/a2621ccc-51d6-437c-b4e6-9142556d7347" />
 
-**The Live Map (TX MAP) user guide can be downloaded here:** [Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_LIVE_MAP_function_english.pdf)  
-
-### 6.2 GPS Display
-- GPS coordinates and altitude are displayed on the main screen  
-- You can hide GPS data via **Menu → Show GPS** to make room for other information
-
-<img width="269" height="148" alt="image" src="https://github.com/user-attachments/assets/ceb8dfbe-cbec-4730-9b18-04d162a4bf3e" />
+**The Live Map (TX MAP) user guide can be downloaded here:**  
+[Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_LIVE_MAP_function_english.pdf)
 
 ---
 
 ## 7. Logging Functions
 
-- **Manual Logging:** Tap *MAN LOG* to record the current station data
-- **Auto‑Logging:** Long‑press *MAN LOG* to start automatic logging
-- Logs can be copied to **/Download/URDS/**
+At the bottom left of the display, there is a button labeled **MAN LOG**. Pressing this button records all current metadata into a URDS-compliant CSV file. When pressed for the first time, the app asks whether to append the log entries to the last used file or to create a new logbook file. Once a valid GPS signal is available, the button changes its color from **black (NO GPS)** to **green**, indicating that logging is available.
+
+- **Manual Logging:** Tap *MAN LOG* to record the current station data  
+- **Auto-Logging:** Long-press *MAN LOG* to start/stop automatic logging  
+
+> Logs can be copied with URDS Options to **/Download/URDS/**
 
 ---
 
 ## 8. Remote Control
-Activate via **Menu → TEF Remote** to control the receiver:
-- Frequency up / down  
-- Search up / down  
-- Auto Scan on / off  
-- Manual Frequency Entry (long press Auto Scan, then enter 99.1 or 99100)
+
+The **TEF Remote Control** is available via **Menu → TEF Remote**. When this option is activated, an additional control panel appears at the bottom of the screen in **portrait mode** and at the **lower left side** in **landscape mode**.  
 
 <img width="200" height="48" alt="image" src="https://github.com/user-attachments/assets/99c80916-fe07-48e9-bd0b-479497eb24dc" />
 
+This panel allows direct control of the currently selected TEF receiver’s core functions:
+
+- Frequency up / down  
+- Search up / down  
+- Auto Scan on / off  
+- Manual Frequency Entry (long press Auto Scan, then enter values like 991, 99.1, 99100 or 99.100)
+
+The **“SCAN OFF”** button activates the Auto Scan mode embedded in the TEF firmware.  To indicate an active scan process, the button changes color to **orange** and the label changes to **“SCAN ON.”** Pressing it again stops the scan.  A **long press** on the “SCAN ON/OFF” button opens a dialog for manual frequency entry.
+
+### Configuring Auto Scan Mode
+
+Before using Auto Scan, you must define two frequency limits in the TEF menu **“FM DX Options.”**  
+For example:  
+- **MEM 01 → 87.50 MHz**  
+- **MEM 02 → 108.00 MHz**
+
+If you want to scan only specific frequencies, save them to additional **MEM** slots and enable the option **“Scan Memory Slots”** in the menu.  
+
+Once Auto Scan is activated in the TEF Logger App, the receiver scans through the defined frequency range.  
+Whenever a signal is detected, it pauses for a preset **waiting time*** to capture and decode the RDS data.  
+
+To ensure continuous scanning, set the **Auto Scan End** option to **OFF**.  
+The **Scan Sensitivity** can be configured separately under **FM Settings** — available values (1–30) define thresholds for signals above 20 kHz.  
+A higher number increases the receiver’s sensitivity.
+
+> *The “waiting time” option defines how long the scanner remains on a signal to allow full RDS decoding.  
+> A longer time increases the chance of complete station identification (PS and RT), but also lengthens the overall scanning duration.*
 
 ---
 
 ## 9. Upload and Data Management
-- Access upload functions via **Menu → URDS Options** 
-- Enter your OMID and email to enable upload to FMLIST 
-- Copied and merged CSV files are saved in **/Download/URDS/**  
 
-<img width="219" height="474" alt="image" src="https://github.com/user-attachments/assets/fac9936a-2d17-41a4-b0d9-16fd9dbe6051" />
+Through **URDS Options**, you can access an additional management page where CSV log files can be **copied, deleted, or uploaded**.  
+
+For uploading, several metadata entries must be provided in the input form — for example, the **OMID** and a valid **email address**.  
+Additional information entered here will later be visible in the URDS system and determine the **publication status** of your uploaded log data.  
+
+Files uploaded via the **UPLOAD** function can later be viewed, managed, and integrated into your personal logbook within the **URDS Portal***.  
+During the upload process, a **progress bar** indicates the current transfer status.  
+
+The **COPY** function allows you to duplicate selected log files from the app’s working directory to the **/Download/URDS/** folder,  
+making them easily accessible for further use or sharing.  
+
+The **DELETE** button removes the selected files.  
+> Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.  
+
+\* The URL of the URDS Portal is:  
+[https://www.fmlist.org/urds/urds_panel.php](https://www.fmlist.org/urds/urds_panel.php)
 
 ## 10. Station Logo Control
+
 - **Hold the logo** → Edit mode (wiggle)  
 - **+ / –** → Zoom in / out  
 - **Drag** → Move logo on the screen  
@@ -134,15 +195,14 @@ Activate via **Menu → TEF Remote** to control the receiver:
 - **Double tap** → Reset position  
 - **Hold again** → Exit edit mode  
 
-
 <img width="484" height="243" alt="image" src="https://github.com/user-attachments/assets/c152b832-4c3f-42ab-bc56-521ffde09608" />
 
-
-Station logos are cached locally for faster loading and offline access.
+> Station logos are cached locally for faster loading and offline access.
 
 ---
 
 ## 11. Station Identification
+
 - If multiple stations share the same PI code, a “+N” indicator appears
 - Tap it to choose the correct one  
 - Once selected, the station name, location, and ID update immediately
@@ -154,6 +214,7 @@ Station logos are cached locally for faster loading and offline access.
 ---
 
 ## 12. URDS Mapviewer
+
 - Provides a detailed visualization of all logged stations
 - Displays transmitter locations, distances, and frequency allocations
 - Supports direct uploads and validation with FMLIST data
@@ -161,9 +222,24 @@ Station logos are cached locally for faster loading and offline access.
 <img width="580" height="269" alt="image" src="https://github.com/user-attachments/assets/0e0b0d9e-67ea-4597-918c-d9c769d91427" />
 
 - **URDS Mapviewer Guide:** [Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_URDS_MAP_function_english.pdf)
+
 ---
 
-## 13. Performance Tips
+## 13. Log File Analysis
+
+You can analyze your URDS log files from the app using the **web-based URDS Map Viewer**,  
+which visualizes your reception results in a clear and interactive map interface:
+
+👉 [Open URDS Map Viewer](https://tef.noobish.eu/logos/URDSMapViewer.html)
+
+If you prefer to convert your log files into an **HTML report** with extensive filter and sorting options,  
+you can use the **URDStoHTML Converter** tool:
+
+👉 [Open URDStoHTML Converter](https://tef.noobish.eu/logos/URDStoHTML.html)
+
+---
+
+## 14. Performance Tips
 - Keep your TEF firmware and app up to date  
 - Disable battery optimization for stable background logging  
 - Always allow Wi‑Fi and GPS access  
@@ -171,11 +247,11 @@ Station logos are cached locally for faster loading and offline access.
 
 ---
 
-## 14. Troubleshooting
+## 15. Troubleshooting
 
 | Problem | Possible Cause | Solution |
 |----------|----------------|-----------|
-| No data from TEF | Wrong network or IP | Check Wi‑Fi, reselect TEF Source |
+| No data from TEF | Wrong network or IP, TEF menu is on | Check Wi‑Fi, reselect TEF Source, exit the TEF menu |
 | GPS not showing | Location permission disabled | Enable location access |
 | Log files missing | Storage permission denied | Allow file access in Android settings |
 | Upload fails | Invalid OMID or email | Verify FMLIST credentials |
@@ -183,7 +259,7 @@ Station logos are cached locally for faster loading and offline access.
 
 ---
 
-## 15. Credits
+## 16. Credits
 **App Developer:** [Highpoint2000](https://github.com/highpoint2000)   
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
 **Database Integration:** fmlist.org / maps.fmdx.org  
