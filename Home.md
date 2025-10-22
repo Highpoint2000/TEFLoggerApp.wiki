@@ -26,7 +26,7 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 ---
 
 ## 2. Requirements
-- TEF 668x receiver with recent PE5PVB ESP32 firmware → [GitHub Releases](https://github.com/PE5PVB/TEF6686_ESP32/releases)  
+- TEF 668x receiver with recent PE5PVB ESP32 firmware
 - Wi-Fi network or hotspot for phone–receiver connection  
 - Smartphone with **Android 8.0 or higher***  
 - *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
