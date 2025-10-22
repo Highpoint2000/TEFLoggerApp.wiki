@@ -31,7 +31,7 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 - Smartphone with **Android 8.0 or higher***  
 - *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
 
-\* The TEF Logger App is currently available **only for the Android operating system**. A port to iOS is not feasible at this time, as both platforms use fundamentally different runtime environments and UI frameworks.
+> *The TEF Logger App is currently available **only for the Android operating system**. A port to iOS is not feasible at this time, as both platforms use fundamentally different runtime environments and UI frameworks.*
 
 ---
 
@@ -50,6 +50,8 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 - Ensure the receiver and smartphone are on the same Wi‑Fi network 
 - Launch the app — it will automatically detect available TEF devices  
 - If multiple receivers are found, select via **Menu → TEF Source**  
+
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
 
 After startup and a successful connection with the receiver, the app displays the following information on its interface:
 
@@ -73,9 +75,8 @@ In addition, the following **position data** are shown when GPS reception is ava
 
 Using this positional data together with the PI code and PS information, the app determines the transmitter site, displays polarization and transmission power data, and calculates both **distance and azimuth**. 
 
-> The required **TX data** are retrieved via the API from [maps.fmdx.org](https://maps.fmdx.org), which is synchronized weekly with the **FMLIST** database.
+> *The required **TX data** are retrieved via the API from [maps.fmdx.org](https://maps.fmdx.org), which is synchronized weekly with the **FMLIST** database.*
 
-<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
 ---
 
 ## 5. Menu Options
@@ -131,7 +132,7 @@ At the bottom left of the display, there is a button labeled **MAN LOG**. Pressi
 - **Manual Logging:** Tap *MAN LOG* to record the current station data  
 - **Auto-Logging:** Long-press *MAN LOG* to start/stop automatic logging  
 
-> Logs can be copied with URDS Options to **/Download/URDS/**
+> *Logs can be copied with URDS Options to **/Download/URDS/***
 
 ---
 
@@ -185,10 +186,12 @@ The **COPY** function allows you to duplicate selected log files from the app’
 making them easily accessible for further use or sharing.  
 
 The **DELETE** button removes the selected files.  
-> Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.  
+> *Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.*  
 
 \* The URL of the URDS Portal is:  
 [https://www.fmlist.org/urds/urds_panel.php](https://www.fmlist.org/urds/urds_panel.php)
+
+---
 
 ## 10. Station Logo Control
 
@@ -201,7 +204,7 @@ The **DELETE** button removes the selected files.
 
 <img width="484" height="243" alt="image" src="https://github.com/user-attachments/assets/c152b832-4c3f-42ab-bc56-521ffde09608" />
 
-> Station logos are cached locally for faster loading and offline access.
+> *Station logos are cached locally for faster loading and offline access.*
 
 ---
 
@@ -266,6 +269,6 @@ you can use the **URDStoHTML Converter** tool:
 ## 16. Credits
 **App Developer:** [Highpoint2000](https://github.com/highpoint2000)   
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
-**Database Integration:** fmlist.org / maps.fmdx.org  
+**Database Integration:** [fmlist.org](https://fmlist.org) / [maps.fmdx.org](https://maps.fmdx.org)  
 Developed in collaboration with the international [FM‑DX community](https://fmdx.org/).
 
