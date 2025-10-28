@@ -241,9 +241,15 @@ which visualizes your reception results in a clear and interactive map interface
 
 👉 [Open URDS Map Viewer](https://tef.noobish.eu/logos/URDSMapViewer.html)
 
+<img width="580" height="286" alt="image" src="https://github.com/user-attachments/assets/236a60cd-0fea-47ad-8f32-2f6e4e19a210" />
+
+
 If you prefer to convert your log files into an **HTML report** with extensive filter and sorting options, you can use the **URDStoHTML Converter** tool. The converter can also correct incorrectly assigned station IDs and thus transmit locations:
 
 👉 [Open URDStoHTML Converter](https://tef.noobish.eu/logos/URDStoHTML.html)
+
+<img width="580" height="290" alt="image" src="https://github.com/user-attachments/assets/97856a96-c698-4db0-95ed-2456fe6ce406" />
+
 
 ---
 
