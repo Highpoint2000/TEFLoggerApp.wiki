@@ -134,7 +134,7 @@ At the bottom left of the display, there is a button labeled **MAN LOG**. Pressi
 - **Manual Logging:** Tap *MAN LOG* to record the current station data  
 - **Auto-Logging:** Long-press *MAN LOG* to start/stop automatic logging  
 
-> *Logs can be copied with URDS Options to **/Download/URDS/***
+> *Logs can be copied to **/Download/URDS/** via the menu function "URDS Options" for further use (see e.g. [Log File Analysis](#13-log-file-Analysis)).*
 
 ---
 
