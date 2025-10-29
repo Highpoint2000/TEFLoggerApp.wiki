@@ -49,7 +49,7 @@ Due to an outdated WebView driver on Android 9, map display issues may occur (th
 
 ## 4. Connecting to the TEF Receiver
 
-- Ensure the receiver and smartphone are on the same Wi‑Fi network 
+- Make sure that the receiver and smartphone are on the same Wi-Fi network or that the TEF receiver is connected to the smartphone's hotspot 
 - Launch the app — it will automatically detect available TEF devices  
 - If multiple receivers are found, select via **Menu → TEF Source**  
 
