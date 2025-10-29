@@ -129,7 +129,7 @@ The map provides the following functions and visual features:
 
 ## 7. Logging Functions
 
-At the bottom left of the display, there is a button labeled **MAN LOG**. Pressing this button records all current metadata into a URDS-compliant CSV file. When pressed for the first time, the app asks whether to append the log entries to the last used file or to create a new logbook file. Once a valid GPS signal is available, the button changes its color from **black (NO GPS)** to **green**, indicating that logging is available.
+At the bottom left of the display, there is a button labeled **MAN LOG**. Pressing this button records all current metadata into a URDS-compliant CSV file. When pressed for the first time, the app asks whether to append the log entries to the last used file or to create a new logbook file. Once a valid GPS signal is available, the button changes its color from **black (NO GPS)** to **green**, indicating that logging is available. When this function is activated, each log entry is confirmed with a vibration or short sound. If the signal is lost for more than 10 seconds in AUTO LOG mode, three signals will be emitted. This repeats every 10 seconds until a new TEF data record is received.
 
 - **Manual Logging:** Tap *MAN LOG* to record the current station data  
 - **Auto-Logging:** Long-press *MAN LOG* to start/stop automatic logging  
