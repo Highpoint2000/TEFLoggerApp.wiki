@@ -31,9 +31,7 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 - Smartphone with **Android 8.0 or higher***  
 - *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
 
-> **The TEF Logger App is currently available **only for the Android operating system**. A port to iOS is not feasible at this time, as both platforms use fundamentally different runtime environments and UI frameworks.
-Due to an outdated WebView driver on Android 9, map display issues may occur (the map remains white). The only solution is an external APK update (not via Google Play) of Google Chrome (e.g. version 81.0.4044.117 or higher).*
-
+> **The TEF Logger App is currently available **only for the Android operating system**. A port to iOS is not feasible at this time, as both platforms use fundamentally different runtime environments and UI frameworks.*
 
 ---
 
@@ -125,6 +123,7 @@ The map provides the following functions and visual features:
 **The Live Map (TX MAP) user guide can be downloaded here:**  
 [Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_LIVE_MAP_function_english.pdf)
 
+> *Due to an outdated WebView driver on Android 9, map display issues may occur (the map remains white). The only solution is an external APK update (not via Google Play) of Google Chrome (e.g. version 81.0.4044.117 or higher). If only a white map is displayed on other devices/versions, simply restart the app.*
 ---
 
 ## 7. Logging Functions
