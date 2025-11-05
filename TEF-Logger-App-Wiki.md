@@ -93,6 +93,7 @@ Using this positional data together with the PI code and PS information, the app
 | **TEF Remote** | Enables or disables TEF remote control functions |
 | **Show GPS** | Enables or disables GPS information |
 | **Log Ident** | Use of the log file for identification |
+| **Beta Update** | Information and direct download of beta versions |
 | **Switch Theme** | Switches between light and dark theme |
 | **Map Radius** | Sets the map display radius |
 | **TEF Source** | Selects the TEF receiver |
@@ -116,7 +117,8 @@ The map provides the following functions and visual features:
 - Marks **PI code–identified stations with dashed lines** and **fully identified stations with solid lines**, including additional transmitter data  
 - Allows you to **tap any map marker** to open a list of all programs at that location with **direct frequency lookup**  
 - Provides **live streaming functionality** for manual audio synchronization (A/B comparison)  
-- Supports **editing of already identified transmitter locations** and **linking of unidentified stations** using the **Log Ident** function  
+- Supports **editing of already identified transmitter locations** and **linking of unidentified stations** using the **Log Ident** function
+- All displayed map tiles are cached locally and will then be displayed even without an internet connection  
 
 <img width="494" height="232" alt="image" src="https://github.com/user-attachments/assets/a2621ccc-51d6-437c-b4e6-9142556d7347" />
 
@@ -183,11 +185,13 @@ Additional information entered here will later be visible in the URDS system and
 Files uploaded via the **UPLOAD** function can later be viewed, managed, and integrated into your personal logbook within the **URDS Portal***.  
 During the upload process, a **progress bar** indicates the current transfer status.  
 
-The **COPY** function allows you to duplicate selected log files from the app’s working directory to the **/Download/URDS/** folder,  
-making them easily accessible for further use or sharing.  
-
 The **DELETE** button removes the selected files.  
-> *Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.*  
+> *Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.* 
+
+The **EXPORT** function allows you to copy selected log files from the app's working directory to the **/Download/URDS/** folder or share them with another app.
+
+The **IMPORT** function allows you to copy log files from the local file directory to the working folder, e.g., for URDS upload or map display.
+> *Tip: CSV files can also be transferred directly to the app via "Send/Share" without having to import them separately.* 
 
 \* The URL of the URDS Portal is:  
 [https://www.fmlist.org/urds/urds_panel.php](https://www.fmlist.org/urds/urds_panel.php)
@@ -226,6 +230,7 @@ The **DELETE** button removes the selected files.
 - Provides a detailed visualization of all logged stations
 - Displays transmitter locations, distances, and frequency allocations
 - Supports direct uploads and validation with FMLIST data
+- All displayed map tiles are cached locally and will then be displayed even without an internet connection  
 
 <img width="580" height="269" alt="image" src="https://github.com/user-attachments/assets/0e0b0d9e-67ea-4597-918c-d9c769d91427" />
 
