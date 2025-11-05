@@ -177,10 +177,9 @@ A higher number increases the receiver’s sensitivity.
 
 ## 9. Upload and Data Management
 
-Through **URDS Options**, you can access an additional management page where CSV log files can be **copied, deleted, or uploaded**.  
+Through **URDS Options**, you can access an additional management page where CSV log files can be **copied, deleted, exported and imported**.  
 
-For uploading, several metadata entries must be provided in the input form — for example, the **OMID** and a valid **email address**.  
-Additional information entered here will later be visible in the URDS system and determine the **publication status** of your uploaded log data.  
+For uploading, several metadata entries must be provided in the input form — for example, the **OMID** and a valid **email address**. Additional information entered here will later be visible in the URDS system and determine the **publication status** of your uploaded log data.  
 
 ### **UPLOAD**
 
