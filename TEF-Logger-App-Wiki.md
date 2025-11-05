@@ -182,15 +182,22 @@ Through **URDS Options**, you can access an additional management page where CSV
 For uploading, several metadata entries must be provided in the input form — for example, the **OMID** and a valid **email address**.  
 Additional information entered here will later be visible in the URDS system and determine the **publication status** of your uploaded log data.  
 
-Files uploaded via the **UPLOAD** function can later be viewed, managed, and integrated into your personal logbook within the **URDS Portal***.  
-During the upload process, a **progress bar** indicates the current transfer status.  
+### **UPLOAD**
 
-The **DELETE** button removes the selected files.  
+Files can be viewed, managed, and integrated into your personal logbook within the **URDS Portal***. During the upload process, a **progress bar** indicates the current transfer status.  
+
+### **DELETE**
+
+This button removes the selected files.  
 > *Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.* 
 
-The **EXPORT** function allows you to copy selected log files from the app's working directory to the **/Download/URDS/** folder or share them with another app.
+### **EXPORT**
 
-The **IMPORT** function allows you to copy log files from the local file directory to the working folder, e.g., for URDS upload or map display.
+This function allows you to copy selected log files from the app's working directory to the **/Download/URDS/** folder or share them with another app.
+
+### **IMPORT** 
+
+This function allows you to copy log files from the local file directory to the working folder, e.g., for URDS upload or map display.
 > *Tip: CSV files can also be transferred directly to the app via "Send/Share" without having to import them separately.* 
 
 \* The URL of the URDS Portal is:  
