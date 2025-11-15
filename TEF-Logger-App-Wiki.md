@@ -10,11 +10,12 @@
 9. [Upload and Data Management](#9-upload-and-data-management)
 10. [Station Logo Control](#10-station-logo-control)
 11. [Station Identification](#11-station-identification)
-12. [URDS Mapviewer](#12-urds-mapviewer)
-13. [Log File Analysis](#13-log-file-Analysis)
-14. [Performance Tips](#14-performance-tips)
-15. [Troubleshooting](#15-troubleshooting)
-16. [Credits](#16-credits)
+12. [FMDX Connector](#12-fmdx-connector)
+13. [URDS Mapviewer](#13-urds-mapviewer)
+14. [Log File Analysis](#14-log-file-Analysis)
+15. [Performance Tips](#15-performance-tips)
+16. [Troubleshooting](#16-troubleshooting)
+17. [Credits](#17-credits)
 
 ---
 
@@ -231,7 +232,20 @@ This function allows you to copy log files from the local file directory to the 
 
 ---
 
-## 12. URDS Mapviewer
+## 12. FMDX Connector
+
+- [FMDX Webserver](https://servers.fmdx.org/) can be directly connected to the TEF Logger app 
+- Unlimited number of web server profiles can be added
+- Profile selection via swipe function or left/right buttons
+- Integrated system logging function
+- Optional control of the autoscan function via admin passwort and scanner plugin available from version 3.9 (https://github.com/Highpoint2000/webserver-scanner) 
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/876f5d28-0819-44e5-a60a-ffb328efa2b6" />
+
+
+- **FMDX Connector App:** [Download](https://github.com/Highpoint2000/FMDXConnector)
+
+
+## 13. URDS Mapviewer
 
 - Provides a detailed visualization of all logged stations
 - Displays transmitter locations, distances, and frequency allocations
@@ -244,7 +258,7 @@ This function allows you to copy log files from the local file directory to the 
 
 ---
 
-## 13. Log File Analysis
+## 15. Log File Analysis
 
 You can analyze your URDS log files from the app using the **web-based URDS Map Viewer**,  
 which visualizes your reception results in a clear and interactive map interface:
@@ -263,7 +277,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 14. Performance Tips
+## 15. Performance Tips
 - Keep your TEF firmware and app up to date  
 - Disable battery optimization for stable background logging  
 - Always allow Wi‑Fi and GPS access  
@@ -271,7 +285,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 15. Troubleshooting
+## 16. Troubleshooting
 
 | Problem | Possible Cause | Solution |
 |----------|----------------|-----------|
@@ -283,7 +297,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 16. Credits
+## 17. Credits
 **App Developer:** [Highpoint2000](https://github.com/highpoint2000)   
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
 **Database Integration:** [fmlist.org](https://fmlist.org) / [maps.fmdx.org](https://maps.fmdx.org)  
