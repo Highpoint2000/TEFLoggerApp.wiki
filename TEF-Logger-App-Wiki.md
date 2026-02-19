@@ -4,18 +4,19 @@
 3. [Installation](#3-installation)
 4. [Connecting to the TEF Receiver](#4-connecting-to-the-tef-receiver)
 5. [Menu Options](#5-menu-options)
-6. [Live Map (TX MAP)](#6-live-map-TX-MAP)
-7. [Logging Functions](#7-logging-functions)
-8. [Remote Control](#8-remote-control)
-9. [Upload and Data Management](#9-upload-and-data-management)
-10. [Station Logo Control](#10-station-logo-control)
-11. [Station Identification](#11-station-identification)
-12. [FMDX Connector](#12-fmdx-connector)
-13. [URDS Mapviewer](#13-urds-mapviewer)
-14. [Log File Analysis](#14-log-file-Analysis)
-15. [Performance Tips](#15-performance-tips)
-16. [Troubleshooting](#16-troubleshooting)
-17. [Credits](#17-credits)
+6. [Satellite view](#6-satellite-view)
+7. [Live Map (TX MAP)](#7-live-map-TX-MAP)
+8. [Logging Functions](#8-logging-functions)
+9. [Remote Control](#9-remote-control)
+10. [Upload and Data Management](#10-upload-and-data-management)
+11. [Station Logo Control](#11-station-logo-control)
+12. [Station Identification](#12-station-identification)
+13. [FMDX Connector](#13-fmdx-connector)
+14. [URDS Mapviewer](#14-urds-mapviewer)
+15. [Log File Analysis](#15-log-file-Analysis)
+16. [Performance Tips](#16-performance-tips)
+17. [Troubleshooting](#17-troubleshooting)
+18. [Credits](#18-credits)
 
 ---
 
@@ -105,8 +106,24 @@ Using this positional data together with the PI code and PS information, the app
 | **Exit** | Closes the application |
 
 ---
+## 6. Satellite view
 
-## 6. Live Map (TX MAP)
+To activate the satellite view for position data, tap on the GPS data. An overview of all available satellites will open. The currently received systems are displayed on the left side:
+
+* GPS: GPS
+* SBAS: SBAS
+* GLO: GLONASS
+* QZSS: QZSS
+* BDS: BEIDOU
+* GAL: GALILEO
+* IRNSS: IRNSS
+
+A statistic on the right shows the number of satellites. To close the view, simply tap the satellite display again. 
+
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/97af937b-de7e-4ef8-a8f8-38f9ec6115ca" />
+
+
+## 7. Live Map (TX MAP)
 
 - **TX MAP:** Opens the transmitter map  
 - **GPS DATA:** Returns to the main display  
@@ -129,7 +146,7 @@ The map provides the following functions and visual features:
 > *Due to an outdated WebView driver on Android 9, map display issues may occur (the map remains white). The only solution is an external APK update (not via Google Play) of Google Chrome (e.g. version 81.0.4044.117 or higher). If only a white map is displayed on other devices/versions, simply restart the app.*
 ---
 
-## 7. Logging Functions
+## 8. Logging Functions
 
 At the bottom left of the display, there is a button labeled **MAN LOG**. Pressing this button records all current metadata into a URDS-compliant CSV file. When pressed for the first time, the app asks whether to append the log entries to the last used file or to create a new logbook file. Once a valid GPS signal is available, the button changes its color from **black (NO GPS)** to **green**, indicating that logging is available. When this function is activated, each log entry is confirmed with a vibration or short sound. If the signal is lost for more than 10 seconds in AUTO LOG mode, three signals will be emitted. This repeats every 10 seconds until a new TEF data record is received.
 
@@ -140,7 +157,7 @@ At the bottom left of the display, there is a button labeled **MAN LOG**. Pressi
 
 ---
 
-## 8. Remote Control
+## 9. Remote Control
 
 The **TEF Remote Control** is available via **Menu → TEF Remote**. When this option is activated, an additional control panel appears at the bottom of the screen in **portrait mode** and at the **lower left side** in **landscape mode**.  
 
@@ -176,7 +193,7 @@ A higher number increases the receiver’s sensitivity.
 
 ---
 
-## 9. Upload and Data Management
+## 10. Upload and Data Management
 
 Through **URDS Options**, you can access an additional management page where CSV log files can be **copied, deleted, exported and imported**.  
 
@@ -205,7 +222,7 @@ This function allows you to copy log files from the local file directory to the 
 
 ---
 
-## 10. Station Logo Control
+## 11. Station Logo Control
 
 - **Hold the logo** → Edit mode (wiggle)  
 - **+ / –** → Zoom in / out  
@@ -220,7 +237,7 @@ This function allows you to copy log files from the local file directory to the 
 
 ---
 
-## 11. Station Identification
+## 12. Station Identification
 
 - If multiple stations share the same PI code, a “+N” indicator appears
 - Tap it to choose the correct one  
@@ -232,7 +249,7 @@ This function allows you to copy log files from the local file directory to the 
 
 ---
 
-## 12. FMDX Connector
+## 13. FMDX Connector
 
 - [FMDX Webserver](https://servers.fmdx.org/) can be directly connected to the TEF Logger app 
 - Unlimited number of web server profiles can be added
@@ -245,7 +262,7 @@ This function allows you to copy log files from the local file directory to the 
 - **FMDX Connector App:** [Download](https://github.com/Highpoint2000/FMDXConnector)
 
 
-## 13. URDS Mapviewer
+## 14. URDS Mapviewer
 
 - Provides a detailed visualization of all logged stations
 - Displays transmitter locations, distances, and frequency allocations
@@ -277,7 +294,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 15. Performance Tips
+## 16. Performance Tips
 - Keep your TEF firmware and app up to date  
 - Disable battery optimization for stable background logging  
 - Always allow Wi‑Fi and GPS access  
@@ -285,7 +302,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 16. Troubleshooting
+## 17. Troubleshooting
 
 | Problem | Possible Cause | Solution |
 |----------|----------------|-----------|
@@ -297,7 +314,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 17. Credits
+## 18. Credits
 **App Developer:** [Highpoint2000](https://github.com/highpoint2000)   
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
 **Database Integration:** [fmlist.org](https://fmlist.org) / [maps.fmdx.org](https://maps.fmdx.org)  
