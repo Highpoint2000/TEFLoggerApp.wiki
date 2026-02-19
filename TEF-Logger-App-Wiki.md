@@ -120,6 +120,8 @@ To activate the satellite view for position data, tap on the GPS data. An overvi
 
 A statistic on the right shows the number of satellites. To close the view, simply tap the satellite display again. 
 
+> *Satellites are only displayed if the device has the necessary reception technology (GPS module). Many tablets without a built-in cellular modem do not have integrated GPS receivers. In these cases, location is determined via network localization.*
+
 <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/97af937b-de7e-4ef8-a8f8-38f9ec6115ca" />
 
 
