@@ -16,7 +16,8 @@
 15. [Log File Analysis](#15-log-file-Analysis)
 16. [Performance Tips](#16-performance-tips)
 17. [Troubleshooting](#17-troubleshooting)
-18. [Credits](#18-credits)
+18. [Map License](#18-map-license)
+19. [Credits](#19-credits)
 
 ---
 
@@ -102,6 +103,7 @@ Using this positional data together with the PI code and PS information, the app
 | **TEF Rename** | Assigns a custom name to the current TEF receiver |
 | **URDS Options** | Accesses upload and file management functions |
 | **Recreate Cache** | Downloads the complete station database for offline use |
+| **Map License** | Displays the current license status |
 | **About** | Displays app information and version details |
 | **Exit** | Closes the application |
 
@@ -316,7 +318,18 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 18. Credits
+## 18. Map License
+
+After the 14-day trial period, a service fee of €10 per device per year is payable for using the map service. Information on the current license status and activation options can be viewed at any time under the "Map License" menu item. 
+
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/c7ac7119-5674-4bc5-9d4a-17cc7ed1b2ee" />
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/df0faa32-e92e-4951-a9e0-4881c63cae6f" />
+
+👉 Users who do not require the map data can, of course, continue to use the app free of charge. Activation is only valid for using the map display of TX MAP or URDS MAP!
+
+---
+
+## 19. Credits
 **App Developer:** [Highpoint2000](https://github.com/highpoint2000)   
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
 **Database Integration:** [fmlist.org](https://fmlist.org) / [maps.fmdx.org](https://maps.fmdx.org)  
