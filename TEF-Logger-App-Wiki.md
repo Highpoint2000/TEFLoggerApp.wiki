@@ -325,7 +325,7 @@ After the 14-day trial period, a service fee of €10 per device per year is pay
 <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/c7ac7119-5674-4bc5-9d4a-17cc7ed1b2ee" />
 <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/df0faa32-e92e-4951-a9e0-4881c63cae6f" />
 
-👉 Users who do not require the map data can, of course, continue to use the app free of charge. Activation is only valid for using the map display of TX MAP or URDS MAP!
+> *Users who do not require the map data can, of course, continue to use the app free of charge. Activation is only valid for using the map display of TX MAP or URDS MAP!*
 
 ---
 
