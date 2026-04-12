@@ -144,6 +144,8 @@ The map provides the following functions and visual features:
 
 <img width="494" height="232" alt="image" src="https://github.com/user-attachments/assets/a2621ccc-51d6-437c-b4e6-9142556d7347" />
 
+> *Note: To reduce mobile data consumption and network traffic, the WebView and its associated map data are only loaded from the server when the map view is actively displayed.*
+
 **The Live Map (TX MAP) user guide can be downloaded here:**  
 [Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_LIVE_MAP_function_english.pdf)
 
@@ -172,7 +174,7 @@ This panel allows direct control of the currently selected TEF receiver’s core
 - Frequency up / down  
 - Search up / down  
 - Auto Scan on / off  
-- Manual Frequency Entry (long press Auto Scan, then enter values like 991, 99.1, 99100 or 99.100)
+- Manual Frequency Entry (long press Auto Scan, then enter values like 991, 99.1, 99100 or 99.100). *Manual input is fully supported for the extended range from 68.8 to 108.0 MHz, covering the OIRT band.*
 
 The **“SCAN OFF”** button activates the Auto Scan mode embedded in the TEF firmware.  To indicate an active scan process, the button changes color to **orange** and the label changes to **“SCAN ON.”** Pressing it again stops the scan.  A **long press** on the “SCAN ON/OFF” button opens a dialog for manual frequency entry.
 
@@ -180,7 +182,7 @@ The **“SCAN OFF”** button activates the Auto Scan mode embedded in the TEF f
 
 Before using Auto Scan, you must define two frequency limits in the TEF menu **“FM DX Options.”**  
 For example:  
-- **MEM 01 → 87.50 MHz**  
+- **MEM 01 → 87.50 MHz** *(or lower, e.g. 68.80 MHz for OIRT band scanning)*  
 - **MEM 02 → 108.00 MHz**
 
 If you want to scan only specific frequencies, save them to additional **MEM** slots and enable the option **“Scan Memory Slots”** in the menu.  
@@ -243,7 +245,7 @@ This function allows you to copy log files from the local file directory to the 
 
 ## 12. Station Identification
 
-- If multiple stations share the same PI code, a “+N” indicator appears
+- If multiple stations share the same PI code, a “+N” indicator appears (e.g., "+3"). *Note: To save space, frequencies with an excessive amount of additional locations (e.g., in Italy) will display this badge as "99+".*
 - Tap it to choose the correct one  
 - Once selected, the station name, location, and ID update immediately
 - A pencil icon allows direct editing of the Station ID
@@ -334,4 +336,3 @@ After the 14-day trial period, a service fee of €10 per device per year is pay
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
 **Database Integration:** [fmlist.org](https://fmlist.org) / [maps.fmdx.org](https://maps.fmdx.org)  
 Developed in collaboration with the international [FM‑DX community](https://fmdx.org/).
-
