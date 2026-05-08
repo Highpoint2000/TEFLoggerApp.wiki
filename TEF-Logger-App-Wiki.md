@@ -93,7 +93,7 @@ Using this positional data together with the PI code and PS information, the app
 | **Show AF** | Displays Alternative Frequencies |
 | **Show PTY** | Displays program type (PTY) information |
 | **Show ID** | Displays station ID |
-| **Show Comment** | Displays command input field |
+| **Show Comment** | Displays comment input field |
 | **Show Logo** | Enables or disables logo display |
 | **TEF Remote** | Enables or disables TEF remote control functions |
 | **Show GPS** | Enables or disables GPS information |
