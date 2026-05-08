@@ -66,6 +66,7 @@ After startup and a successful connection with the receiver, the app displays th
 - Alternative Frequencies (optional)  
 - PTY (optional)
 - Station ID (optional)
+- Comment (optional)
 
 All displayed values are transmitted in real time from the TEF receiver to the app using the **UDP protocol**.  
 In addition, the following **position data** are shown when GPS reception is available:
@@ -91,7 +92,8 @@ Using this positional data together with the PI code and PS information, the app
 | **Show RT** | Displays Radio Text information |
 | **Show AF** | Displays Alternative Frequencies |
 | **Show PTY** | Displays program type (PTY) information |
-| **Show ID** | Displays Station ID |
+| **Show ID** | Displays station ID |
+| **Show Comment** | Displays command input field |
 | **Show Logo** | Enables or disables logo display |
 | **TEF Remote** | Enables or disables TEF remote control functions |
 | **Show GPS** | Enables or disables GPS information |
