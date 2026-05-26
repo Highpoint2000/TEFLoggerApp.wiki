@@ -102,7 +102,7 @@ Using this positional data together with the PI code and PS information, the app
 | **TEF Source** | Selects the TEF receiver |
 | **TEF Rename** | Assigns a custom name to the current TEF receiver |
 | **URDS Options** | Accesses upload and file management functions |
-| **Recreate Cache** | Downloads the complete station database for offline use |
+| **Offline Caching** | Downloads the complete station database for offline use |
 | **Map License** | Displays the current license status |
 | **About** | Displays app information and version details |
 | **Exit** | Closes the application |
@@ -325,7 +325,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 - Keep your TEF firmware and app up to date  
 - Disable battery optimization for stable background logging  
 - Always allow Wi‑Fi and GPS access  
-- Use Recreate Cache before operating offline  
+- Use Offline Caching before operating offline  
 
 ---
 
