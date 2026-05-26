@@ -5,7 +5,7 @@
 4. [Connecting to the TEF Receiver](#4-connecting-to-the-tef-receiver)
 5. [Menu Options](#5-menu-options)
 6. [Satellite view](#6-satellite-view)
-7. [Live Map (TX MAP)](#7-live-map-TX-MAP)
+7. [Live Map (TX MAP)](#7-live-map-tx-map)
 8. [Logging Functions](#8-logging-functions)
 9. [Remote Control](#9-remote-control)
 10. [Upload and Data Management](#10-upload-and-data-management)
@@ -13,26 +13,25 @@
 12. [Station Identification](#12-station-identification)
 13. [FMDX Connector](#13-fmdx-connector)
 14. [URDS Mapviewer](#14-urds-mapviewer)
-15. [Log File Analysis](#15-log-file-Analysis)
-16. [Performance Tips](#16-performance-tips)
-17. [Troubleshooting](#17-troubleshooting)
-18. [Map License](#18-map-license)
-19. [Credits](#19-credits)
+15. [URDS Log Validator](#15-urds-log-validator)
+16. [RDS AI Predictor](#16-rds-ai-predictor)
+17. [Log File Analysis](#17-log-file-analysis)
+18. [Performance Tips](#18-performance-tips)
+19. [Troubleshooting](#19-troubleshooting)
+20. [Map License](#20-map-license)
+21. [Credits](#21-credits)
 
 ---
 
 ## 1. Introduction
 The **TEF Logger App** visualizes, records, and manages FM reception data from TEF668x-based receivers with ESP32 based Firmware from PE5PVB. It connects wirelessly to the receiver, displays live information (frequency, PI, RDS, GPS and more), and stores data in URDS-compatible CSV logs. The app also includes a map viewer with transmitter locations and FMLIST live stream links.
 
-
-
 ---
 
 ## 2. Requirements
 - TEF 668x receiver with recent PE5PVB ESP32 firmware
 - Wi-Fi network or hotspot for phone–receiver connection  
-- Smartphone with **Android 8.0 or higher***  
-- *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
+- Smartphone with **Android 8.0 or higher*** - *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
 
 > **The TEF Logger App is currently available **only for the Android operating system**. A port to iOS is not feasible at this time, as both platforms use fundamentally different runtime environments and UI frameworks.*
 
@@ -52,9 +51,7 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 
 - Make sure that the receiver and smartphone are on the same Wi-Fi network or that the TEF receiver is connected to the smartphone's hotspot 
 - Launch the app — it will automatically detect available TEF devices  
-- If multiple receivers are found, select via **Menu → TEF Source**  
-
-<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
+- If multiple receivers are found, select via **Menu → TEF Source** <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
 
 After startup and a successful connection with the receiver, the app displays the following information on its interface:
 
@@ -111,6 +108,7 @@ Using this positional data together with the PI code and PS information, the app
 | **Exit** | Closes the application |
 
 ---
+
 ## 6. Satellite view
 
 To activate the satellite view for position data, tap on the GPS data. An overview of all available satellites will open. The currently received systems are displayed on the left side:
@@ -129,6 +127,7 @@ A statistic on the right shows the number of satellites. To close the view, simp
 
 <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/97af937b-de7e-4ef8-a8f8-38f9ec6115ca" />
 
+---
 
 ## 7. Live Map (TX MAP)
 
@@ -138,10 +137,8 @@ A statistic on the right shows the number of satellites. To close the view, simp
 The map provides the following functions and visual features:
 
 - Displays **all programs on the current frequency**, sorted by distance  
-- Shows your **current position as a red dot**, and, if available, **movement paths as blue dots**  
-- Marks **PI code–identified stations with dashed lines** and **fully identified stations with solid lines**, including additional transmitter data  
-- Allows you to **tap any map marker** to open a list of all programs at that location with **direct frequency lookup**  
-- Provides **live streaming functionality** for manual audio synchronization (A/B comparison)  
+- Shows your **current position as a red dot**, and, if available, **movement paths as blue dots** - Marks **PI code–identified stations with dashed lines** and **fully identified stations with solid lines**, including additional transmitter data  
+- Allows you to **tap any map marker** to open a list of all programs at that location with **direct frequency lookup** - Provides **live streaming functionality** for manual audio synchronization (A/B comparison)  
 - Supports **editing of already identified transmitter locations** and **linking of unidentified stations** using the **Log Ident** function
 - All displayed map tiles are cached locally and will then be displayed even without an internet connection  
 
@@ -149,10 +146,10 @@ The map provides the following functions and visual features:
 
 > *Note: To reduce mobile data consumption and network traffic, the WebView and its associated map data are only loaded from the server when the map view is actively displayed.*
 
-**The Live Map (TX MAP) user guide can be downloaded here:**  
-[Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_LIVE_MAP_function_english.pdf)
+**The Live Map (TX MAP) user guide can be downloaded here:** [Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_LIVE_MAP_function_english.pdf)
 
 > *Due to an outdated WebView driver on Android 9, map display issues may occur (the map remains white). The only solution is an external APK update (not via Google Play) of Google Chrome (e.g. version 81.0.4044.117 or higher). If only a white map is displayed on other devices/versions, simply restart the app.*
+
 ---
 
 ## 8. Logging Functions
@@ -162,7 +159,7 @@ At the bottom left of the display, there is a button labeled **MAN LOG**. Pressi
 - **Manual Logging:** Tap *MAN LOG* to record the current station data  
 - **Auto-Logging:** Long-press *MAN LOG* to start/stop automatic logging  
 
-> *Logs can be copied to **/Download/URDS/** via the menu function "URDS Options" for further use (see e.g. [Log File Analysis](#13-log-file-Analysis)).*
+> *Logs can be copied to **/Download/URDS/** via the menu function "URDS Options" for further use (see e.g. [Log File Analysis](#17-log-file-analysis)).*
 
 ---
 
@@ -183,10 +180,8 @@ The **“SCAN OFF”** button activates the Auto Scan mode embedded in the TEF f
 
 ### Configuring Auto Scan Mode
 
-Before using Auto Scan, you must define two frequency limits in the TEF menu **“FM DX Options.”**  
-For example:  
-- **MEM 01 → 87.50 MHz** *(or lower, e.g. 68.80 MHz for OIRT band scanning)*  
-- **MEM 02 → 108.00 MHz**
+Before using Auto Scan, you must define two frequency limits in the TEF menu **“FM DX Options.”** For example:  
+- **MEM 01 → 87.50 MHz** *(or lower, e.g. 68.80 MHz for OIRT band scanning)* - **MEM 02 → 108.00 MHz**
 
 If you want to scan only specific frequencies, save them to additional **MEM** slots and enable the option **“Scan Memory Slots”** in the menu.  
 
@@ -215,18 +210,12 @@ Files can be viewed, managed, and integrated into your personal logbook within t
 ### **DELETE**
 
 This button removes the selected files.  
-> *Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.* 
-
-### **EXPORT**
+> *Tip: **Long-pressing** the selection box in front of a file name will **select all entries** at once.* ### **EXPORT**
 
 This function allows you to copy selected log files from the app's working directory to the **/Download/URDS/** folder or share them with another app.
 
-### **IMPORT** 
-
-This function allows you to copy log files from the local file directory to the working folder, e.g., for URDS upload or map display.
-> *Tip: CSV files can also be transferred directly to the app via "Send/Share" without having to import them separately.* 
-
-\* The URL of the URDS Portal is:  
+### **IMPORT** This function allows you to copy log files from the local file directory to the working folder, e.g., for URDS upload or map display.
+> *Tip: CSV files can also be transferred directly to the app via "Send/Share" without having to import them separately.* \* The URL of the URDS Portal is:  
 [https://www.fmlist.org/urds/urds_panel.php](https://www.fmlist.org/urds/urds_panel.php)
 
 ---
@@ -265,11 +254,12 @@ This function allows you to copy log files from the local file directory to the 
 - Profile selection via swipe function or left/right buttons
 - Integrated system logging function
 - Optional control of the autoscan function via admin passwort and scanner plugin available from version 3.9 (https://github.com/Highpoint2000/webserver-scanner) 
-<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/876f5d28-0819-44e5-a60a-ffb328efa2b6" />
 
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/876f5d28-0819-44e5-a60a-ffb328efa2b6" />
 
 - **FMDX Connector App:** [Download](https://github.com/Highpoint2000/FMDXConnector)
 
+---
 
 ## 14. URDS Mapviewer
 
@@ -284,7 +274,31 @@ This function allows you to copy log files from the local file directory to the 
 
 ---
 
-## 15. Log File Analysis
+## 15. URDS Log Validator
+
+The **URDS Log Validator** is a powerful integrated tool designed to cross-reference and validate your URDS CSV log files against the live fmdx.org transmitter database. By reading your logs, it assigns a confidence score to each reception, helping you identify which stations you truly received while filtering out incorrect data.
+
+- **Auto & Manual Fixing:** Quickly resolve incomplete or corrupted station metadata (like missing PI codes or fragmented PS names) directly in the app.
+- **Deep Integration:** When launched from the TEF Logger App, you can edit comments inline and use the **Save to App** button to sync your enriched, validated log directly back to local storage without manual file handling.
+- **Advanced Filtering:** Filter logs by distance, confidence score, country, or specific PI codes.
+
+👉 **[Read the complete URDS Log Validator Documentation here](https://highpoint.fmdx.org/manuals/urds-log-validator-Documentation.html)**
+
+---
+
+## 16. RDS AI Predictor
+
+The **RDS AI Predictor** enhances the TEF Logger App by acting as an intelligent layer between the receiver hardware and the user interface. Traditional RDS decoders struggle with weak DX signals, often displaying flickering or corrupted text. The AI Predictor solves this by intercepting raw UDP packets and applying a real-time statistical voting engine.
+
+- **Character-Level Voting:** Evaluates incoming fragments character-by-character to mathematically assemble a rock-solid, flicker-free station name, even during severe fading.
+- **Garbage Protection & Match:** Validates data against a locally cached, offline FMDX database to instantly reject noise-induced false characters.
+- **Hardware Lag Filtering:** Features a 200ms time window filter to prevent stale data from mixing into your new station's display during rapid frequency tuning. 
+
+👉 **[Read the complete RDS AI Predictor Technical Documentation here](https://highpoint.fmdx.org/manuals/RDS-AI-Predictor-Documentation.html)**
+
+---
+
+## 17. Log File Analysis
 
 You can analyze your URDS log files from the app using the **web-based URDS Map Viewer**,  
 which visualizes your reception results in a clear and interactive map interface:
@@ -293,17 +307,15 @@ which visualizes your reception results in a clear and interactive map interface
 
 <img width="580" height="286" alt="image" src="https://github.com/user-attachments/assets/236a60cd-0fea-47ad-8f32-2f6e4e19a210" />
 
-
 If you prefer to convert your log files into an **HTML report** with extensive filter and sorting options, you can use the **URDStoHTML Converter** tool. The converter can also correct incorrectly assigned station IDs and thus transmit locations:
 
 👉 [Open URDStoHTML Converter](https://highpoint.fmdx.org/webtools/URDStoHTML.html)
 
 <img width="580" height="290" alt="image" src="https://github.com/user-attachments/assets/97856a96-c698-4db0-95ed-2456fe6ce406" />
 
-
 ---
 
-## 16. Performance Tips
+## 18. Performance Tips
 - Keep your TEF firmware and app up to date  
 - Disable battery optimization for stable background logging  
 - Always allow Wi‑Fi and GPS access  
@@ -311,7 +323,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 17. Troubleshooting
+## 19. Troubleshooting
 
 | Problem | Possible Cause | Solution |
 |----------|----------------|-----------|
@@ -323,7 +335,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 18. Map License
+## 20. Map License
 
 After the 14-day trial period, a service fee of €10 per device per year is payable for using the map service. Information on the current license status and activation options can be viewed at any time under the "Map License" menu item. 
 
@@ -334,7 +346,7 @@ After the 14-day trial period, a service fee of €10 per device per year is pay
 
 ---
 
-## 19. Credits
+## 21. Credits
 **App Developer:** [Highpoint2000](https://github.com/highpoint2000)   
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
 **Database Integration:** [fmlist.org](https://fmlist.org) / [maps.fmdx.org](https://maps.fmdx.org)  
