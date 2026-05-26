@@ -282,6 +282,9 @@ The **URDS Log Validator** is a powerful integrated tool designed to cross-refer
 - **Deep Integration:** When launched from the TEF Logger App, you can edit comments inline and use the **Save to App** button to sync your enriched, validated log directly back to local storage without manual file handling.
 - **Advanced Filtering:** Filter logs by distance, confidence score, country, or specific PI codes.
 
+<img width="580" height="269" alt="image" src="https://github.com/user-attachments/assets/bd4001dc-0cfa-4855-af20-7334ef46f1de" />
+
+
 👉 **[Read the complete URDS Log Validator Documentation here](https://highpoint.fmdx.org/manuals/urds-log-validator-Documentation.html)**
 
 ---
@@ -293,6 +296,9 @@ The **RDS AI Predictor** enhances the TEF Logger App by acting as an intelligent
 - **Character-Level Voting:** Evaluates incoming fragments character-by-character to mathematically assemble a rock-solid, flicker-free station name, even during severe fading.
 - **Garbage Protection & Match:** Validates data against a locally cached, offline FMDX database to instantly reject noise-induced false characters.
 - **Hardware Lag Filtering:** Features a 200ms time window filter to prevent stale data from mixing into your new station's display during rapid frequency tuning. 
+
+<img width="387" height="271" alt="image" src="https://github.com/user-attachments/assets/dc96cc05-9bac-4a20-850a-01362f8ba4da" />
+
 
 👉 **[Read the complete RDS AI Predictor Technical Documentation here](https://highpoint.fmdx.org/manuals/RDS-AI-Predictor-Documentation.html)**
 
