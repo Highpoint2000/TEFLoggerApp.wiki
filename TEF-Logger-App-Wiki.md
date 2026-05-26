@@ -96,6 +96,7 @@ Using this positional data together with the PI code and PS information, the app
 | **Show Comment** | Displays comment input field |
 | **Show Logo** | Enables or disables logo display |
 | **TEF Remote** | Enables or disables TEF remote control functions |
+| **RDS AI Prediction** | Enables or disables RDS AI Prediction |
 | **Show GPS** | Enables or disables GPS information |
 | **Log Ident** | Use of the log file for identification |
 | **Beta Update** | Information and direct download of beta versions |
