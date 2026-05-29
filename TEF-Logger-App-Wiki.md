@@ -1,37 +1,13 @@
-## Table of Contents
-1. [Introduction](#1-introduction)
-2. [Requirements](#2-requirements)
-3. [Installation](#3-installation)
-4. [Connecting to the TEF Receiver](#4-connecting-to-the-tef-receiver)
-5. [Menu Options](#5-menu-options)
-6. [Satellite view](#6-satellite-view)
-7. [Live Map (TX MAP)](#7-live-map-tx-map)
-8. [Logging Functions](#8-logging-functions)
-9. [Remote Control](#9-remote-control)
-10. [Upload and Data Management](#10-upload-and-data-management)
-11. [Station Logo Control](#11-station-logo-control)
-12. [Station Identification](#12-station-identification)
-13. [FMDX Connector](#13-fmdx-connector)
-14. [URDS Mapviewer](#14-urds-mapviewer)
-15. [URDS Log Validator](#15-urds-log-validator)
-16. [RDS AI Predictor](#16-rds-ai-predictor)
-17. [Log File Analysis](#17-log-file-analysis)
-18. [Performance Tips](#18-performance-tips)
-19. [Troubleshooting](#19-troubleshooting)
-20. [Map License](#20-map-license)
-21. [Credits](#21-credits)
-
----
-
 ## 1. Introduction
-The **TEF Logger App** visualizes, records, and manages FM reception data from TEF668x-based receivers with ESP32 based Firmware from PE5PVB. It connects wirelessly to the receiver, displays live information (frequency, PI, RDS, GPS and more), and stores data in URDS-compatible CSV logs. The app also includes a map viewer with transmitter locations and FMLIST live stream links.
+The **TEF Logger App** visualizes, records, and manages FM reception data from TEF668x-based receivers with ESP32 based Firmware from PE5PVB. It connects wirelessly to the receiver, displays live information (frequency, PI, RDS, GPS and more), and stores data in URDS-compatible CSV logs. The app also includes a map viewer with transmitter locations and FMLIST live stream links. Various performance improvements have been integrated to optimize UI rendering and background processing loops.
 
 ---
 
 ## 2. Requirements
 - TEF 668x receiver with recent PE5PVB ESP32 firmware
 - Wi-Fi network or hotspot for phone–receiver connection  
-- Smartphone with **Android 8.0 or higher*** - *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
+- Smartphone with **Android 8.0 or higher**
+- *(Optional)* FMLIST OMID & email for [URDS uploads](https://www.fmlist.org/urds/urds_panel.php)
 
 > **The TEF Logger App is currently available **only for the Android operating system**. A port to iOS is not feasible at this time, as both platforms use fundamentally different runtime environments and UI frameworks.*
 
@@ -40,7 +16,7 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 ## 3. Installation
 1. Install the firmware (from 2.20) on your TEF Receiver → [PE5PVB GitHub](https://github.com/PE5PVB/TEF6686_ESP32/releases)  
 2. Download the TEF Logger App (.apk) → [TEFLoggerApp GitHub](https://github.com/Highpoint2000/TEFLoggerApp)  
-3. Open the APK and install with paket manager 
+3. Open the APK and install with package manager 
 4. Allow installation from unknown sources  
 5. Grant GPS and file permissions  
 6. Disable battery optimization  
@@ -51,14 +27,16 @@ The **TEF Logger App** visualizes, records, and manages FM reception data from T
 
 - Make sure that the receiver and smartphone are on the same Wi-Fi network or that the TEF receiver is connected to the smartphone's hotspot 
 - Launch the app — it will automatically detect available TEF devices  
-- If multiple receivers are found, select via **Menu → TEF Source** <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
+- If multiple receivers are found, select via **Menu → TEF Source** 
+
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/2fd08971-9706-4a90-a1ca-b002cc25671f" />
 
 After startup and a successful connection with the receiver, the app displays the following information on its interface:
 
 - Frequency  
 - PI code  
 - Signal strength  
-- PS (Program Service) information  
+- PS (Program Service) information. *(**Tip:** Tapping the PS value displays a popup showing all PS entries stored in the FMDX database and your local AI database)*
 - Radio Text (optional)  
 - Alternative Frequencies (optional)  
 - PTY (optional)
@@ -84,6 +62,7 @@ Using this positional data together with the PI code and PS information, the app
 
 | Menu Item | Description |
 |------------|-------------|
+| **Lock Screen** | Locks the screen to prevent accidental touches. This new function is highly recommended for devices running Android 14 and below when logging in your pocket. |
 | **Log Vibration** | Adds vibration feedback when logging |
 | **Log Sound** | Adds audio feedback when logging |
 | **Show RT** | Displays Radio Text information |
@@ -150,6 +129,15 @@ The map provides the following functions and visual features:
 
 > *Due to an outdated WebView driver on Android 9, map display issues may occur (the map remains white). The only solution is an external APK update (not via Google Play) of Google Chrome (e.g. version 81.0.4044.117 or higher). If only a white map is displayed on other devices/versions, simply restart the app.*
 
+### Map License
+
+After the 14-day trial period, a service fee of €10 per device per year is payable for using the map service. Information on the current license status and activation options can be viewed at any time under the "Map License" menu item. 
+
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/c7ac7119-5674-4bc5-9d4a-17cc7ed1b2ee" />
+<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/df0faa32-e92e-4951-a9e0-4881c63cae6f" />
+
+> *Users who do not require the map data can, of course, continue to use the app free of charge. Activation is only valid for using the map display of TX MAP or URDS MAP!*
+
 ---
 
 ## 8. Logging Functions
@@ -158,6 +146,15 @@ At the bottom left of the display, there is a button labeled **MAN LOG**. Pressi
 
 - **Manual Logging:** Tap *MAN LOG* to record the current station data  
 - **Auto-Logging:** Long-press *MAN LOG* to start/stop automatic logging  
+
+**Background Logging & CSV Updates:**
+- The background logging engine has been significantly revised to support modern foreground service restrictions on **Android 15 & 16**.
+- For devices running Android 14 and below, you can utilize the new **Lock Screen** function available in the main menu to prevent accidental touches while logging in your pocket.
+- **URDS CSV File Additions:**
+  - **Column 45:** Identifies if the log entry was successfully processed by the RDS AI Predictor (0 or 1).
+  - **Column 46:** Saves the unpadded PI RAW data directly from the receiver.
+  - **Column 47:** Saves the 8-character padded PS RAW data directly from the receiver.
+  - **Column 48:** Saves custom user comments input into the UI.
 
 > *Logs can be copied to **/Download/URDS/** via the menu function "URDS Options" for further use (see e.g. [Log File Analysis](#17-log-file-analysis)).*
 
@@ -186,7 +183,7 @@ Before using Auto Scan, you must define two frequency limits in the TEF menu **�
 If you want to scan only specific frequencies, save them to additional **MEM** slots and enable the option **“Scan Memory Slots”** in the menu.  
 
 Once Auto Scan is activated in the TEF Logger App, the receiver scans through the defined frequency range.  
-Whenever a signal is detected, it pauses for a preset **waiting time*** to capture and decode the RDS data.  
+Whenever a signal is detected, it pauses for a preset **waiting time** to capture and decode the RDS data.  
 
 To ensure continuous scanning, set the **Auto Scan End** option to **OFF**.  
 The **Scan Sensitivity** can be configured separately under **FM Settings** — available values (1–30) define thresholds for signals above 20 kHz.  
@@ -253,7 +250,7 @@ This function allows you to copy selected log files from the app's working direc
 - Unlimited number of web server profiles can be added
 - Profile selection via swipe function or left/right buttons
 - Integrated system logging function
-- Optional control of the autoscan function via admin passwort and scanner plugin available from version 3.9 (https://github.com/Highpoint2000/webserver-scanner) 
+- Optional control of the autoscan function via admin password and scanner plugin available from version 3.9 (https://github.com/Highpoint2000/webserver-scanner) 
 
 <img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/876f5d28-0819-44e5-a60a-ffb328efa2b6" />
 
@@ -272,6 +269,10 @@ This function allows you to copy selected log files from the app's working direc
 
 - **URDS Mapviewer Guide:** [Download PDF](https://github.com/Highpoint2000/TEFLoggerApp/blob/main/Tutorials/TEF_Logger_tutorial_for_URDS_MAP_function_english.pdf)
 
+### Map License
+
+see capitel 7. Live Map (TX MAP)! 
+
 ---
 
 ## 15. URDS Log Validator
@@ -284,7 +285,6 @@ The **URDS Log Validator** is a powerful integrated tool designed to cross-refer
 
 <img width="580" height="269" alt="image" src="https://github.com/user-attachments/assets/bd4001dc-0cfa-4855-af20-7334ef46f1de" />
 
-
 👉 **[Read the complete URDS Log Validator Documentation here](https://highpoint.fmdx.org/manuals/urds-log-validator-Documentation.html)**
 
 ---
@@ -296,9 +296,12 @@ The **RDS AI Predictor** enhances the TEF Logger App by acting as an intelligent
 - **Character-Level Voting:** Evaluates incoming fragments character-by-character to mathematically assemble a rock-solid, flicker-free station name, even during severe fading.
 - **Garbage Protection & Match:** Validates data against a locally cached, offline FMDX database to instantly reject noise-induced false characters.
 - **Hardware Lag Filtering:** Features a 200ms time window filter to prevent stale data from mixing into your new station's display during rapid frequency tuning. 
+- **Optimized Processing:** Memory usage and the Anti-Ghost PI filter have been deeply optimized for faster UI rendering.
+- **PI Regional Codes:** Fully implements the display and logic for predicting stations utilizing PI Regional Codes (`piReg`).
+- **Database Management:** You can now instantly delete your locally learned AI database by tapping the **AI Icon** on the main screen.
+- **PS Database Viewer:** By clicking on the **PS value** in the main interface, you can see a detailed popup displaying all PS variants stored in both the FMDX JSON database and your local learned AI database.
 
 <img width="387" height="271" alt="image" src="https://github.com/user-attachments/assets/dc96cc05-9bac-4a20-850a-01362f8ba4da" />
-
 
 👉 **[Read the complete RDS AI Predictor Technical Documentation here](https://highpoint.fmdx.org/manuals/RDS-AI-Predictor-Documentation.html)**
 
@@ -341,18 +344,7 @@ If you prefer to convert your log files into an **HTML report** with extensive f
 
 ---
 
-## 20. Map License
-
-After the 14-day trial period, a service fee of €10 per device per year is payable for using the map service. Information on the current license status and activation options can be viewed at any time under the "Map License" menu item. 
-
-<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/c7ac7119-5674-4bc5-9d4a-17cc7ed1b2ee" />
-<img width="230" height="498" alt="image" src="https://github.com/user-attachments/assets/df0faa32-e92e-4951-a9e0-4881c63cae6f" />
-
-> *Users who do not require the map data can, of course, continue to use the app free of charge. Activation is only valid for using the map display of TX MAP or URDS MAP!*
-
----
-
-## 21. Credits
+## 20. Credits
 **App Developer:** [Highpoint2000](https://github.com/highpoint2000)   
 **Firmware Project:** [PE5PVB – TEF6686_ESP32](https://github.com/PE5PVB/TEF6686_ESP32)  
 **Database Integration:** [fmlist.org](https://fmlist.org) / [maps.fmdx.org](https://maps.fmdx.org)  
