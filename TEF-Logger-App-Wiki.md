@@ -150,11 +150,14 @@ At the bottom left of the display, there is a button labeled **MAN LOG**. Pressi
 **Background Logging & CSV Updates:**
 - The background logging engine has been significantly revised to support modern foreground service restrictions on **Android 15 & 16**.
 - For devices running Android 14 and below, you can utilize the new **Lock Screen** function available in the main menu to prevent accidental touches while logging in your pocket.
+
 - **URDS CSV File Additions:**
-  - **Column 45:** Identifies if the log entry was successfully processed by the RDS AI Predictor (0 or 1).
-  - **Column 46:** Saves the unpadded PI RAW data directly from the receiver.
-  - **Column 47:** Saves the 8-character padded PS RAW data directly from the receiver.
+  - **Column 45:** Identifies if the log entry was successfully processed by the RDS AI Predictor (1 = Enabled, 0 = Disabled).
+  - **Column 46:** Saves the AI predicted PI code (left empty if the AI Predictor is disabled).
+  - **Column 47:** Saves the 8-character AI predicted PS data (left empty if the AI Predictor is disabled).
   - **Column 48:** Saves custom user comments input into the UI.
+  
+*(Note: The raw, unmodified PI and PS data directly from the receiver are logged in the standard URDS columns in the middle of the CSV file).*
 
 > *Logs can be copied to **/Download/URDS/** via the menu function "URDS Options" for further use (see e.g. [Log File Analysis](#17-log-file-analysis)).*
 
